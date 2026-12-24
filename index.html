@@ -624,7 +624,7 @@
 
   <div class="header-row">
     <div class="header">
-      <div class="header-label">Payment Tracker</div>
+      <div class="header-label">Payment Tracker &nbsp;·&nbsp; Apr 2026 – Sep 2028</div>
       <h1>MOTO <span>LOAN</span></h1>
     </div>
 
@@ -715,6 +715,8 @@
 <script>
   const TOTAL = 30;
   const AMOUNT = 1000;
+  const START_YEAR = 2026;
+  const START_MONTH = 3; // April 2026 (0-indexed) → ends September 2028 (#30)
   const STORAGE_KEY = 'moto_payments_v1';
   const CACHE_META_KEY = 'moto_payments_meta_v2';
   const API_BASE = 'https://easyride30mos-sync.eaembile11.workers.dev';
@@ -742,12 +744,11 @@
   } catch (_) {}
 
   function getMonthLabel(index) {
-    const now = new Date();
-    const d = new Date(now.getFullYear(), now.getMonth() + index, 1);
+    const d = new Date(START_YEAR, START_MONTH + index, 1);
     return {
-      month: d.toLocaleString('default', { month: 'long' }),
+      month: d.toLocaleString('en-US', { month: 'long' }),
       year: d.getFullYear(),
-      short: d.toLocaleString('default', { month: 'short' }).toUpperCase() + ' ' + d.getFullYear()
+      short: d.toLocaleString('en-US', { month: 'short' }).toUpperCase() + ' ' + d.getFullYear()
     };
   }
 
