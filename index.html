@@ -17,7 +17,8 @@
     --paid-dim: #0f3d22;
     --text: #f0ede8;
     --muted: #6b6560;
-    --danger: #c0392b;
+    --danger: #d9463e;
+    --danger-dim: #3d1412;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,11 +49,19 @@
   }
 
   /* Header */
+  .header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
   .header {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    margin-bottom: 36px;
     border-left: 4px solid var(--accent);
     padding-left: 20px;
   }
@@ -75,12 +84,139 @@
 
   .header h1 span { color: var(--accent); }
 
+  /* Sync + Lock controls */
+  .header-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  .sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .sync-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--muted);
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+
+  .sync-pill.live { color: #8ee0b0; border-color: #1e3d27; }
+  .sync-pill.live .sync-dot {
+    background: var(--paid);
+    box-shadow: 0 0 8px rgba(42, 157, 92, 0.8);
+    animation: pulse 2.2s infinite;
+  }
+
+  .sync-pill.saving { color: var(--accent); border-color: var(--accent-dim); }
+  .sync-pill.saving .sync-dot { background: var(--accent); box-shadow: 0 0 8px rgba(232, 160, 32, 0.8); }
+
+  .sync-pill.offline { color: #f08a84; border-color: var(--danger-dim); }
+  .sync-pill.offline .sync-dot { background: var(--danger); }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+
+  .lock-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 9px 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .lock-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .lock-btn.is-locked {
+    background: var(--danger-dim);
+    border-color: var(--danger);
+    color: #ffb8b3;
+    box-shadow: 0 0 18px rgba(217, 70, 62, 0.2);
+  }
+
+  .lock-btn.is-locked:hover {
+    background: #521a17;
+    color: #ffffff;
+  }
+
+  /* Locked banner */
+  .lock-banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: linear-gradient(90deg, rgba(217, 70, 62, 0.14), rgba(232, 160, 32, 0.08));
+    border: 1px solid rgba(217, 70, 62, 0.45);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: #ffc5c1;
+  }
+
+  .lock-banner.visible { display: flex; }
+
+  .lock-banner-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .lock-banner-action {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 197, 193, 0.4);
+    background: transparent;
+    color: #ffd8d5;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .lock-banner-action:hover {
+    background: rgba(217, 70, 62, 0.25);
+    color: #fff;
+  }
+
   /* Summary bar */
   .summary {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
-    margin-bottom: 32px;
+    margin-bottom: 24px;
   }
 
   .stat {
@@ -117,7 +253,7 @@
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 18px 20px;
-    margin-bottom: 32px;
+    margin-bottom: 28px;
   }
 
   .progress-header {
@@ -156,10 +292,18 @@
   }
 
   /* Filter tabs */
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
   .filters {
     display: flex;
     gap: 8px;
-    margin-bottom: 20px;
   }
 
   .filter-btn {
@@ -179,11 +323,32 @@
   .filter-btn:hover { color: var(--text); border-color: #444; }
   .filter-btn.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 500; }
 
+  .last-updated {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
   /* Payment list */
   .payment-list {
     display: flex;
     flex-direction: column;
     gap: 6px;
+  }
+
+  .payment-list.locked-mode .payment-item {
+    cursor: not-allowed;
+    opacity: 0.88;
+  }
+
+  .payment-list.locked-mode .payment-item:hover {
+    transform: none;
+    border-color: var(--border);
+  }
+
+  .payment-list.locked-mode .payment-item.paid:hover {
+    border-color: #1e3d27;
   }
 
   .payment-item {
@@ -304,7 +469,6 @@
 
   .payment-item.paid .paid-badge { opacity: 1; }
 
-  /* confetti pop */
   @keyframes pop {
     0% { transform: translateX(2px) scale(1); }
     40% { transform: translateX(2px) scale(1.015); }
@@ -312,6 +476,129 @@
   }
 
   .payment-item.pop { animation: pop 0.3s ease; }
+
+  /* Native Lock Dialog */
+  dialog.lock-dialog {
+    margin: auto;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid #383838;
+    border-radius: 14px;
+    padding: 24px;
+    width: min(400px, calc(100vw - 32px));
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+  }
+
+  dialog.lock-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+  }
+
+  .dialog-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+
+  .dialog-title span { color: var(--accent); }
+
+  .dialog-desc {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #aba59e;
+    margin-bottom: 18px;
+  }
+
+  .dialog-label {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .dialog-input {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 15px;
+    letter-spacing: 0.15em;
+    margin-bottom: 10px;
+    outline: none;
+  }
+
+  .dialog-input:focus { border-color: var(--accent); }
+
+  .dialog-error {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #ff8a84;
+    min-height: 16px;
+    margin-bottom: 12px;
+  }
+
+  .dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  .btn-secondary, .btn-primary, .btn-danger {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-secondary { background: transparent; color: var(--muted); }
+  .btn-secondary:hover { color: var(--text); border-color: #555; }
+
+  .btn-primary { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 500; }
+  .btn-primary:hover { filter: brightness(1.08); }
+
+  .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); font-weight: 500; }
+  .btn-danger:hover { filter: brightness(1.08); }
+
+  /* Toast notification */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%) translateY(20px);
+    background: #1f1f1f;
+    border: 1px solid #3a3a3a;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    padding: 10px 16px;
+    border-radius: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 50;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    text-align: center;
+    max-width: calc(100vw - 32px);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
 
   /* Footer note */
   .footer-note {
@@ -323,7 +610,8 @@
     letter-spacing: 0.08em;
   }
 
-  @media (max-width: 480px) {
+  @media (max-width: 540px) {
+    .header-controls { align-items: flex-start; width: 100%; flex-direction: row; justify-content: space-between; align-items: center; }
     .summary { grid-template-columns: repeat(2, 1fr); }
     .summary .stat:last-child { grid-column: span 2; }
     .paid-badge { display: none; }
@@ -334,9 +622,36 @@
 <body>
 <div class="wrapper">
 
-  <div class="header">
-    <div class="header-label">Payment Tracker</div>
-    <h1>MOTO <span>LOAN</span></h1>
+  <div class="header-row">
+    <div class="header">
+      <div class="header-label">Payment Tracker</div>
+      <h1>MOTO <span>LOAN</span></h1>
+    </div>
+
+    <div class="header-controls">
+      <div class="sync-pill" id="syncPill" title="Real-time cloud synchronization status">
+        <span class="sync-dot"></span>
+        <span id="syncText">Connecting...</span>
+      </div>
+      <button type="button" class="lock-btn" id="lockBtn" aria-pressed="false">
+        <svg id="lockIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+        </svg>
+        <span id="lockBtnLabel">Lock Changes</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="lock-banner" id="lockBanner" role="status">
+    <div class="lock-banner-left">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      <span id="lockBannerText">LOCKED — Changes are disabled for all viewers across the internet.</span>
+    </div>
+    <button type="button" class="lock-banner-action" id="bannerUnlockBtn">Unlock</button>
   </div>
 
   <div class="summary">
@@ -364,26 +679,68 @@
     </div>
   </div>
 
-  <div class="filters">
-    <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
-    <button class="filter-btn" onclick="setFilter('unpaid', this)">Unpaid</button>
-    <button class="filter-btn" onclick="setFilter('paid', this)">Paid</button>
+  <div class="toolbar">
+    <div class="filters">
+      <button type="button" class="filter-btn active" onclick="setFilter('all', this)">All</button>
+      <button type="button" class="filter-btn" onclick="setFilter('unpaid', this)">Unpaid</button>
+      <button type="button" class="filter-btn" onclick="setFilter('paid', this)">Paid</button>
+    </div>
+    <div class="last-updated" id="lastUpdated">Global sync active</div>
   </div>
 
   <div class="payment-list" id="paymentList"></div>
 
-  <div class="footer-note">Click any row to mark as paid / unpaid &nbsp;·&nbsp; ₱1,000 / month × 30 months</div>
+  <div class="footer-note" id="footerNote">Click any row to mark as paid / unpaid &nbsp;·&nbsp; Synced live worldwide &nbsp;·&nbsp; ₱1,000 / month × 30 months</div>
 </div>
+
+<!-- Lock / Unlock Modal Dialog -->
+<dialog class="lock-dialog" id="lockDialog">
+  <form id="lockForm" method="dialog">
+    <div class="dialog-title" id="dialogTitle">LOCK <span>CHANGES</span></div>
+    <p class="dialog-desc" id="dialogDesc">Locking prevents anyone viewing this tracker from marking or unmarking payments until unlocked.</p>
+    <div id="pinFieldWrap">
+      <label class="dialog-label" for="pinInput" id="pinLabel">Optional PIN (leave blank for 1-click unlock)</label>
+      <input class="dialog-input" id="pinInput" type="password" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="e.g. 1234 (optional)">
+    </div>
+    <div class="dialog-error" id="dialogError"></div>
+    <div class="dialog-actions">
+      <button type="button" class="btn-secondary" id="dialogCancel">Cancel</button>
+      <button type="submit" class="btn-danger" id="dialogConfirm">Lock Now</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
   const TOTAL = 30;
   const AMOUNT = 1000;
   const STORAGE_KEY = 'moto_payments_v1';
+  const CACHE_META_KEY = 'moto_payments_meta_v2';
+  const API_BASE = 'https://easyride30mos-sync.eaembile11.workers.dev';
+  const POLL_INTERVAL_MS = 3000;
 
-  // Load saved state
-  let paid = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  let paid = [];
+  let locked = false;
+  let hasPin = false;
+  let updatedAt = 0;
+  let version = -1;
+  let currentFilter = 'all';
+  let pendingRequests = 0;
+  let toastTimer = null;
 
-  // Generate month labels starting from this month
+  // Hydrate immediately from local cache for instant paint
+  try {
+    const cachedPaid = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    if (Array.isArray(cachedPaid)) paid = cachedPaid;
+    const cachedMeta = JSON.parse(localStorage.getItem(CACHE_META_KEY) || '{}');
+    if (cachedMeta && typeof cachedMeta.locked === 'boolean') {
+      locked = cachedMeta.locked;
+      hasPin = Boolean(cachedMeta.hasPin);
+      updatedAt = Number(cachedMeta.updatedAt || 0);
+    }
+  } catch (_) {}
+
   function getMonthLabel(index) {
     const now = new Date();
     const d = new Date(now.getFullYear(), now.getMonth() + index, 1);
@@ -394,7 +751,83 @@
     };
   }
 
-  let currentFilter = 'all';
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  function setSyncStatus(mode, text) {
+    const pill = document.getElementById('syncPill');
+    const label = document.getElementById('syncText');
+    pill.className = 'sync-pill ' + mode;
+    label.textContent = text;
+  }
+
+  function formatUpdatedTime(ts) {
+    if (!ts) return 'Synced across all devices';
+    const d = new Date(ts);
+    return 'Last synced: ' + d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) +
+      ' ' + d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  }
+
+  function saveLocalCache() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(paid));
+      localStorage.setItem(CACHE_META_KEY, JSON.stringify({ locked, hasPin, updatedAt, version }));
+    } catch (_) {}
+  }
+
+  function updateLockUI() {
+    const lockBtn = document.getElementById('lockBtn');
+    const lockBtnLabel = document.getElementById('lockBtnLabel');
+    const lockIcon = document.getElementById('lockIcon');
+    const banner = document.getElementById('lockBanner');
+    const bannerText = document.getElementById('lockBannerText');
+    const list = document.getElementById('paymentList');
+    const footer = document.getElementById('footerNote');
+
+    lockBtn.classList.toggle('is-locked', locked);
+    lockBtn.setAttribute('aria-pressed', String(locked));
+    banner.classList.toggle('visible', locked);
+    list.classList.toggle('locked-mode', locked);
+
+    if (locked) {
+      lockBtnLabel.textContent = hasPin ? 'Locked (PIN)' : 'Locked';
+      lockIcon.innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>';
+      bannerText.textContent = hasPin
+        ? 'PIN LOCKED — Payment changes are locked worldwide. Enter PIN to unlock.'
+        : 'LOCKED — Payment changes are locked for everyone viewing this page.';
+      footer.innerHTML = 'Tracker is locked &nbsp;·&nbsp; Synced live worldwide &nbsp;·&nbsp; ₱1,000 / month × 30 months';
+    } else {
+      lockBtnLabel.textContent = 'Lock Changes';
+      lockIcon.innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path>';
+      footer.innerHTML = 'Click any row to mark as paid / unpaid &nbsp;·&nbsp; Synced live worldwide &nbsp;·&nbsp; ₱1,000 / month × 30 months';
+    }
+  }
+
+  function applyRemoteState(data, forceRender = false) {
+    if (!data || !Array.isArray(data.paid)) return;
+    const changed =
+      forceRender ||
+      data.version !== version ||
+      data.locked !== locked ||
+      Boolean(data.hasPin) !== hasPin ||
+      JSON.stringify(data.paid) !== JSON.stringify(paid);
+
+    paid = data.paid;
+    locked = Boolean(data.locked);
+    hasPin = Boolean(data.hasPin);
+    updatedAt = Number(data.updatedAt || 0);
+    version = Number(data.version || 0);
+    saveLocalCache();
+
+    document.getElementById('lastUpdated').textContent = formatUpdatedTime(updatedAt);
+    updateLockUI();
+    if (changed) render();
+  }
 
   function render() {
     const list = document.getElementById('paymentList');
@@ -425,25 +858,57 @@
     }
 
     updateStats();
+    updateLockUI();
   }
 
-  function toggle(index, el) {
+  async function toggle(index, el) {
+    if (locked) {
+      showToast('Changes are locked — click Unlock to edit');
+      return;
+    }
+
+    // Optimistic UI update
     const wasPaid = paid.includes(index);
     if (wasPaid) {
       paid = paid.filter(i => i !== index);
       el.classList.remove('paid');
     } else {
-      paid.push(index);
-      el.classList.add('paid');
-      el.classList.add('pop');
+      paid = [...paid, index].sort((a, b) => a - b);
+      el.classList.add('paid', 'pop');
       setTimeout(() => el.classList.remove('pop'), 400);
     }
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(paid));
     updateStats();
-
-    // Hide if filter doesn't match
     if (currentFilter === 'paid' && wasPaid) el.classList.add('hidden');
     if (currentFilter === 'unpaid' && !wasPaid) el.classList.add('hidden');
+
+    pendingRequests++;
+    setSyncStatus('saving', 'Syncing...');
+
+    try {
+      const res = await fetch(`${API_BASE}/toggle`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        cache: 'no-store',
+        body: JSON.stringify({ index })
+      });
+      const data = await res.json();
+
+      if (res.status === 423) {
+        applyRemoteState(data, true);
+        showToast('Changes are locked across all devices');
+      } else if (!res.ok) {
+        throw new Error(data.error || 'Sync failed');
+      } else {
+        applyRemoteState(data, false);
+      }
+      setSyncStatus('live', 'Live Synced');
+    } catch (err) {
+      setSyncStatus('offline', 'Sync Error');
+      showToast('Could not reach cloud sync — retrying...');
+      await fetchRemoteState();
+    } finally {
+      pendingRequests = Math.max(0, pendingRequests - 1);
+    }
   }
 
   function updateStats() {
@@ -464,7 +929,149 @@
     render();
   }
 
+  async function fetchRemoteState(isInitial = false) {
+    if (pendingRequests > 0) return;
+    try {
+      const res = await fetch(`${API_BASE}/state`, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+
+      // Migrate pre-existing localStorage payments once if cloud state is brand new
+      if (isInitial && data.version === 0 && !data.locked && paid.length > 0) {
+        const mig = await fetch(`${API_BASE}/sync-initial`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          cache: 'no-store',
+          body: JSON.stringify({ paid })
+        });
+        if (mig.ok) {
+          const migrated = await mig.json();
+          applyRemoteState(migrated, true);
+          setSyncStatus('live', 'Live Synced');
+          showToast('Existing payments synced to the cloud');
+          return;
+        }
+      }
+
+      applyRemoteState(data, isInitial);
+      setSyncStatus('live', 'Live Synced');
+    } catch (_) {
+      setSyncStatus('offline', 'Offline Cache');
+    }
+  }
+
+  // Lock / Unlock Dialog Handling
+  const lockDialog = document.getElementById('lockDialog');
+  const lockForm = document.getElementById('lockForm');
+  const pinInput = document.getElementById('pinInput');
+  const pinFieldWrap = document.getElementById('pinFieldWrap');
+  const dialogError = document.getElementById('dialogError');
+  const dialogTitle = document.getElementById('dialogTitle');
+  const dialogDesc = document.getElementById('dialogDesc');
+  const pinLabel = document.getElementById('pinLabel');
+  const dialogConfirm = document.getElementById('dialogConfirm');
+
+  function openLockDialog() {
+    dialogError.textContent = '';
+    pinInput.value = '';
+
+    if (!locked) {
+      dialogTitle.innerHTML = 'LOCK <span>CHANGES</span>';
+      dialogDesc.textContent = 'Locking stops any edits for everyone across the internet. Add an optional PIN if only you should be able to unlock it.';
+      pinFieldWrap.style.display = 'block';
+      pinLabel.textContent = 'Optional PIN (leave blank for 1-click unlock)';
+      pinInput.placeholder = 'e.g. 1234 (optional)';
+      dialogConfirm.textContent = 'Lock Now';
+      dialogConfirm.className = 'btn-danger';
+    } else {
+      dialogTitle.innerHTML = 'UNLOCK <span>TRACKER</span>';
+      if (hasPin) {
+        dialogDesc.textContent = 'Enter the PIN used when locking to allow payment changes again.';
+        pinFieldWrap.style.display = 'block';
+        pinLabel.textContent = 'Unlock PIN';
+        pinInput.placeholder = 'Enter PIN';
+      } else {
+        dialogDesc.textContent = 'Confirm unlocking to allow marking and unmarking payments across all devices.';
+        pinFieldWrap.style.display = 'none';
+      }
+      dialogConfirm.textContent = 'Unlock Now';
+      dialogConfirm.className = 'btn-primary';
+    }
+
+    lockDialog.showModal();
+    if (pinFieldWrap.style.display !== 'none') {
+      setTimeout(() => pinInput.focus(), 40);
+    }
+  }
+
+  document.getElementById('lockBtn').addEventListener('click', openLockDialog);
+  document.getElementById('bannerUnlockBtn').addEventListener('click', openLockDialog);
+  document.getElementById('dialogCancel').addEventListener('click', () => lockDialog.close());
+
+  // Light dismiss on backdrop click
+  lockDialog.addEventListener('click', (e) => {
+    if (e.target === lockDialog) lockDialog.close();
+  });
+
+  lockForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    dialogError.textContent = '';
+    const wantLock = !locked;
+    const pin = pinInput.value.trim();
+
+    if (!wantLock && hasPin && !pin) {
+      dialogError.textContent = 'Please enter the PIN to unlock.';
+      pinInput.focus();
+      return;
+    }
+
+    dialogConfirm.disabled = true;
+    pendingRequests++;
+    setSyncStatus('saving', wantLock ? 'Locking...' : 'Unlocking...');
+
+    try {
+      const res = await fetch(`${API_BASE}/lock`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        cache: 'no-store',
+        body: JSON.stringify({ locked: wantLock, pin })
+      });
+      const data = await res.json();
+
+      if (res.status === 403) {
+        dialogError.textContent = 'Incorrect PIN. Please try again.';
+        pinInput.select();
+        setSyncStatus('live', 'Live Synced');
+        return;
+      }
+      if (!res.ok) throw new Error(data.error || 'Failed');
+
+      applyRemoteState(data, true);
+      setSyncStatus('live', 'Live Synced');
+      lockDialog.close();
+      showToast(wantLock ? 'Tracker locked worldwide' : 'Tracker unlocked — ready to edit');
+    } catch (_) {
+      dialogError.textContent = 'Could not reach sync server. Try again.';
+      setSyncStatus('offline', 'Sync Error');
+    } finally {
+      dialogConfirm.disabled = false;
+      pendingRequests = Math.max(0, pendingRequests - 1);
+    }
+  });
+
+  // Initial render + live cloud sync loop
   render();
+  fetchRemoteState(true);
+
+  setInterval(() => {
+    if (!document.hidden) fetchRemoteState(false);
+  }, POLL_INTERVAL_MS);
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) fetchRemoteState(false);
+  });
+  window.addEventListener('focus', () => fetchRemoteState(false));
+  window.addEventListener('online', () => fetchRemoteState(false));
 </script>
 </body>
 </html>
